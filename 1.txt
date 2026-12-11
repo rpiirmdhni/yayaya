@@ -1,0 +1,77 @@
+DROP DATABASE IF EXISTS rafie;
+CREATE DATABASE rafie;
+USE rafie;
+CREATE TABLE program_studi (
+    kd_prodi INT PRIMARY KEY,
+    nama_prodi VARCHAR(50),
+    jenjang VARCHAR(10)
+);
+CREATE TABLE mahasiswa (
+    npm VARCHAR(10) PRIMARY KEY,
+    kd_prodi INT,
+    nama_mhs VARCHAR(50),
+    tgl_lahir DATE,
+    alamat VARCHAR(100),
+    telepon VARCHAR(15),
+    FOREIGN KEY (kd_prodi) REFERENCES program_studi(kd_prodi)
+);
+CREATE TABLE dosen (
+    nidn VARCHAR(10) PRIMARY KEY,
+    kd_prodi INT,
+    nama_dosen VARCHAR(50),
+    alamat VARCHAR(100),
+    telepon VARCHAR(15),
+    FOREIGN KEY (kd_prodi) REFERENCES program_studi(kd_prodi)
+);
+CREATE TABLE mata_kuliah (
+    kd_mk VARCHAR(10) PRIMARY KEY,
+    nama_mk VARCHAR(50)
+);
+CREATE TABLE krs (
+    npm VARCHAR(10) PRIMARY KEY,
+    kd_mk VARCHAR(10),
+    FOREIGN KEY (npm) REFERENCES mahasiswa(npm),
+    FOREIGN KEY (kd_mk) REFERENCES mata_kuliah(kd_mk)
+);
+CREATE TABLE mengajar (
+    nidn VARCHAR(10),
+    kd_mk VARCHAR(10),
+    PRIMARY KEY (nidn, kd_mk),
+    FOREIGN KEY (nidn)  REFERENCES dosen(nidn),
+    FOREIGN KEY (kd_mk) REFERENCES mata_kuliah(kd_mk)
+);
+INSERT INTO program_studi VALUES
+(1, 'Sistem Informasi', 'S1'),
+(2, 'Manajemen', 'S1'),
+(3, 'Akuntansi', 'S1'),
+(4, 'Teknik Informasi', 'S1');
+INSERT INTO mahasiswa (npm, kd_prodi, nama_mhs, tgl_lahir, alamat, telepon) VALUES
+('10125000', 1, 'Rafly', '2005-08-20', 'Tangerang', '089876543210'),
+('10125001', 1, 'Raeza', '2006-03-15', 'Tangerang', '089876543211'),
+('10125002', 2, 'Rafie', '2005-11-22', 'Tangerang', '089876543212'),
+('10125003', 4, 'Rehan', '2004-07-09', 'Tangerang', '089876543213'),
+('10125004', 3, 'Rasya', '2004-12-28', 'Tangerang', '089876543214');
+INSERT INTO dosen (nidn, kd_prodi, nama_dosen, alamat, telepon) VALUES
+('001001', 1, 'Nurhadi Adi', 'Jakarta', '081234567810'),
+('001002', 1, 'Aldo Simanjuntak', 'Depok', '081234567811'),
+('001003', 2, 'Irwan Setiawan', 'Bogor', '081234567812'),
+('001004', 4, 'Jajang Nurjana', 'Bekasi', '081234567813'),
+('001005', 3, 'Asep Ubaedah', 'Tangerang', '081234567814');
+INSERT INTO mata_kuliah (kd_mk, nama_mk) VALUES
+('MK001', 'Basis data'),
+('MK002', 'Pemrograman web'),
+('MK003', 'Matematika'),
+('MK004', 'Bahasa inggris'),
+('MK005', 'Algoritma pemrograman');
+INSERT INTO krs (npm, kd_mk) VALUES
+('10125001', 'MK001'),
+('10125001', 'MK002'),
+('10125002', 'MK001'),
+('10125003', 'MK003'),
+('10125004', 'MK004');
+INSERT INTO mengajar (nidn, kd_mk) VALUES
+('001001', 'MK001'),
+('001001', 'MK002'),
+('001002', 'MK003'),
+('001003', 'MK004'),
+('001004', 'MK005');
