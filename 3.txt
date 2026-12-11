@@ -1,0 +1,19 @@
+INSERT INTO program_studi VALUES
+(5, 'Teknik Elektro',        'S1'),
+(6, 'Teknik Mesin',          'S1'),
+(7, 'Manajemen Informatika', 'D3');
+INSERT INTO mahasiswa (npm, kd_prodi, nama_mhs, tgl_lahir, alamat, telepon, email) VALUES
+('10125005', 5, 'Dimas Pratama', '2005-01-10', 'Depok', '089876543215', 'dimas@mail.com'),
+('10125006', 6, 'Fajar Nugroho', '2005-05-17', 'Bekasi', '089876543216', 'fajar@mail.com'),
+('10125007', 7, 'Salsa Amelia', '2006-02-25', 'Bogor', '089876543217', 'salsa@mail.com');
+INSERT INTO dosen (nidn, kd_prodi, nama_dosen, alamat, telepon) VALUES
+('001006', 5, 'Maria Chrisnatalia', 'Jakarta', '081234567815'),
+('001007', 6, 'Ridwan Supriyadi', 'Depok', '081234567816'),
+('001008', 7, 'Maria', 'Bogor', '081234567817');
+INSERT INTO mata_kuliah (kd_mk, nama_mk, sks) VALUES
+('MK006', 'Algoritma Pemrograman 1', 3),
+('MK007', 'Bahasa Inggris Bisnis', 2),
+('MK008', 'Bahasa Mandarin', 3);
+UPDATE mata_kuliah
+SET nama_mk = 'Bahasa Perancis'
+WHERE nama_mk = 'Bahasa Mandarin';
