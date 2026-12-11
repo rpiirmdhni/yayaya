@@ -1,0 +1,6 @@
+SELECT DISTINCT mk.kd_mk, mk.nama_mk, mk.sks
+FROM mata_kuliah mk
+JOIN krs k ON mk.kd_mk = k.kd_mk
+JOIN mahasiswa m ON k.npm = m.npm
+JOIN program_studi p ON m.kd_prodi = p.kd_prodi
+WHERE p.nama_prodi = 'Sistem Informasi';
