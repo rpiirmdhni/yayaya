@@ -1,0 +1,5 @@
+ALTER TABLE mahasiswa ADD email VARCHAR(50);
+ALTER TABLE mata_kuliah ADD sks INT;
+UPDATE mata_kuliah SET sks = 3 WHERE kd_mk IN ('MK001','MK002','MK004','MK005');
+UPDATE mata_kuliah SET sks = 2 WHERE kd_mk = 'MK003';
+ALTER TABLE mahasiswa MODIFY nama_mhs VARCHAR(30);
